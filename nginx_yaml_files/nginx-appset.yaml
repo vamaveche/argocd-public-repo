@@ -5,12 +5,12 @@ metadata:
   namespace: argocd
 spec:
   generators:
-    - list:
-        elements:
-          - cluster: canary-cluster
-            url: https://10.168.9.221:6443
-          - cluster: dev-cluster
-            url: https://10.168.9.138:6443
+  - list:
+      elements:
+      - cluster: canary-cluster
+        url: https://10.168.9.221:6443
+      - cluster: dev-cluster
+        url: https://10.168.9.138:6443
   template:
     metadata:
       name: 'nginx-{{cluster}}'
