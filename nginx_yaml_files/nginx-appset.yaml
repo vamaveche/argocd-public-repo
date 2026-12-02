@@ -1,4 +1,3 @@
-ubuntu@ctrl01:~$ cat nginx-appset.yaml 
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
@@ -9,9 +8,9 @@ spec:
     - list:
         elements:
           - cluster: canary-cluster
-            url: https://$IP:6443
+            url: https://10.168.9.221:6443
           - cluster: dev-cluster
-            url: https://$IP:6443
+            url: https://10.168.9.138:6443
   template:
     metadata:
       name: 'nginx-{{cluster}}'
