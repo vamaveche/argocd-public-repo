@@ -23,7 +23,7 @@ spec:
         path: nginx_yaml_files
       destination:
         server: '{{url}}'
-        namespace: default
+        namespace: argocd
       syncPolicy:
         automated:
           prune: true
