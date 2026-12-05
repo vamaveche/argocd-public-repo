@@ -1,3 +1,38 @@
+# apiVersion: argoproj.io/v1alpha1
+# kind: ApplicationSet
+# metadata:
+#   name: guestbook
+# spec:
+#   generators:
+#   - list:
+#       elements:
+#         - cluster: engineering-dev
+#           url: https://kubernetes.default.svc
+#       template:
+#         metadata: {}
+#         spec:
+#           project: "default"
+#           source:
+#             targetRevision: HEAD
+#             repoURL: https://github.com/argoproj/argo-cd.git
+#             # New path value is generated here:
+#             path: 'applicationset/examples/template-override/{{ .nameNormalized }}-override'
+#           destination: {}
+# 
+#   template:
+#     metadata:
+#       name: '{{ .nameNormalized }}-guestbook'
+#     spec:
+#       project: "default"
+#       source:
+#         repoURL: https://github.com/argoproj/argo-cd.git
+#         targetRevision: HEAD
+#         # This 'default' value is not used: it is replaced by the generator's template path, above
+#         path: applicationset/examples/template-override/default
+#       destination:
+#         server: '{{ .server }}'
+#         namespace: guestbook
+
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
@@ -13,7 +48,7 @@ spec:
             url: https://10.168.9.138:6443
   template:
     metadata:
-      name: 'nginx-{{cluster}}'
+      name: 'nginx-{{ .cluster }}'
     spec:
       project: loony-argocd
       source:
@@ -22,9 +57,47 @@ spec:
         targetRevision: HEAD
         path: nginx_yaml_files
       destination:
-        server: '{{url}}'
-        namespace: argocd
+        server: '{{ .url }}'
+        namespace: default
       syncPolicy:
         automated:
           prune: true
           selfHeal: true
+
+# apiVersion: argoproj.io/v1alpha1
+# kind: ApplicationSet
+# metadata:
+#   name: nginx-appset
+#   namespace: argocd
+# spec:
+#   generators:
+#     - list:
+# spec:
+#   goTemplate: true
+#   goTemplateOptions: ["missingkey=error"]
+#   generators:
+#     - list:
+#         elements:
+#           - cluster: canary-cluster
+#             url: https://10.168.9.221:6443
+#           - cluster: dev-cluster
+#             url: https://10.168.9.138:6443
+#   template:
+#     metadata:
+#       name: 'nginx-{{cluster}}'
+#     spec:
+#       project: loony-argocd
+#       source:
+#         # repoURL: https://github.com/vamaveche/argocd-public-repo
+#         repoURL: https://github.com/vamaveche/argocd-public-repo.git
+#         targetRevision: HEAD
+#         path: nginx_yaml_files
+#       destination:
+#         server: '{{url}}'
+#         namespace: default
+#       syncPolicy:
+#         # syncOptions:
+#           # - ServerSideApply=true
+#         automated:
+#           prune: true
+#           selfHeal: true
