@@ -4,22 +4,20 @@ metadata:
   name: nginx-appset
   namespace: argocd
 spec:
-  goTemplate: true
-  goTemplateOptions: ["missingkey=error"]
   generators:
-  - list:
-      elements:
-        - cluster: canary-cluster
-          url: https://10.168.9.221:6443
-        - cluster: dev-cluster
-          url: https://10.168.9.138:6443
+    - list:
+        elements:
+          - cluster: canary-cluster
+            url: https://10.168.9.221:6443
+          - cluster: dev-cluster
+            url: https://10.168.9.138:6443
   template:
     metadata:
       name: 'nginx-{{cluster}}'
     spec:
       project: loony-argocd
       source:
-        # repoURL: https://github.com/vamaveche/argocd-public-repo
+        # repoURL: https://github.com/Loony-User/loony-argocd-public-repo
         repoURL: https://github.com/vamaveche/argocd-public-repo.git
         targetRevision: HEAD
         path: nginx_yaml_files
@@ -27,8 +25,6 @@ spec:
         server: '{{url}}'
         namespace: default
       syncPolicy:
-        syncOptions:
-          - ServerSideApply=true
         automated:
           prune: true
           selfHeal: true
