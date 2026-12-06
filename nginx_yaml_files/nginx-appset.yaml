@@ -10,9 +10,9 @@ spec:
   - list:
       elements:
       - cluster: canary-cluster
-        url: https://10.168.9.221
+        url: 'https://10.168.9.221:6443'
       - cluster: dev-cluster
-        url: https://10.168.9.138
+        url: 'https://10.168.9.138:6443'
   template:
     metadata:
       name: 'nginx-{{.cluster}}'
