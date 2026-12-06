@@ -39,6 +39,8 @@ metadata:
   name: nginx-appset
   namespace: argocd
 spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
   generators:
     - list:
         elements:
