@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: nginx-appset
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - list:
+      elements:
+      - name: canary-cluster
+        url: https://10.168.9.221:6443
+      - name: dev-cluster
+        url: https://10.168.9.138:6443
+  template:
+    metadata:
+      name: "nginx-{{ .name }}"
+    spec:
+      project: loony-argocd
+      source:
+        repoURL: https://github.com/vamaveche/argocd-public-repo.git
+        targetRevision: HEAD
+        path: nginx_yaml_files
+      destination:
+        server: "{{ .url }}"
+        namespace: default
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
