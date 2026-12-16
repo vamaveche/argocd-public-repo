@@ -14,7 +14,7 @@ appKubernetesIoComponent: elastalert2
 # enabledRules: ["deadman_slack", "deadman_pagerduty"]
 
 # number of replicas to run
-replicaCount: 1
+replicaCount: 0
 
 # update strategy to use (default : RollingUpdate) but can be Recreate
 updateStrategy:
