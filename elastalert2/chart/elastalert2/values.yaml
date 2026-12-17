@@ -14,7 +14,7 @@ appKubernetesIoComponent: elastalert2
 # enabledRules: ["deadman_slack", "deadman_pagerduty"]
 
 # number of replicas to run
-replicaCount: 0
+replicaCount: 1
 
 # update strategy to use (default : RollingUpdate) but can be Recreate
 updateStrategy:
@@ -203,39 +203,39 @@ rulesVolumeName: "rules"
 # additional rule configurations e.g. (http://elastalert2.readthedocs.io/en/latest/)
 # rules: {}
 rules:
-  flatline_slack: |-
-    ---
-    name: Flatline Type Rule tracking my test index
-    type: flatline
-    es_host: quickstart-es-http.default
-    es_port: 9200
-    index: my_test_index
-    threshold: 1
-    timeframe:
-      minutes: 1
-    use_count_query: True
-    alert:
-      - "debug"
-      - slack:
-          slack_webhook_url: "${SLACK_WEBHOOK_URL}"
-          slack_username_override: "K8s ElastAlert2 Test Flatline"
-    "_source_enabled": True
-    generate_kibana_discover_url: True
-    kibana_discover_app_url: "https://10.168.9.138:5601/app/discover#"
-    kibana_discover_index_pattern_id: "c1008b48-511b-49a8-b08b-db7b0c075453"
-    kibana_discover_version: "9.6"
-    # kibana_discover_from_timedelta:
-    #   minutes: 15
-    # kibana_discover_to_timedelta:
-    #   minutes: 15
-    slack_attach_kibana_discover_url: True
-    slack_kibana_discover_color: "#ec4b98"
-    slack_kibana_discover_title: "Discover in Kibana"
-    slack_emoji_override: bulb
-    alert_text_args:
-      - "@timestamp"
-    alert_text: |
-      Timestamp: {0}
+# flatline_slack: |-
+#   ---
+#   name: Flatline Type Rule tracking my test index
+#   type: flatline
+#   es_host: quickstart-es-http.default
+#   es_port: 9200
+#   index: my_test_index
+#   threshold: 1
+#   timeframe:
+#     minutes: 1
+#   use_count_query: True
+#   alert:
+#     - "debug"
+#     - slack:
+#         slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+#         slack_username_override: "K8s ElastAlert2 Test Flatline"
+#   "_source_enabled": True
+#   generate_kibana_discover_url: True
+#   kibana_discover_app_url: "https://10.168.9.138:5601/app/discover#"
+#   kibana_discover_index_pattern_id: "c1008b48-511b-49a8-b08b-db7b0c075453"
+#   kibana_discover_version: "9.6"
+#   # kibana_discover_from_timedelta:
+#   #   minutes: 15
+#   # kibana_discover_to_timedelta:
+#   #   minutes: 15
+#   slack_attach_kibana_discover_url: True
+#   slack_kibana_discover_color: "#ec4b98"
+#   slack_kibana_discover_title: "Discover in Kibana"
+#   slack_emoji_override: bulb
+#   alert_text_args:
+#     - "@timestamp"
+#   alert_text: |
+#     Timestamp: {0}
   any_event_slack: |-
     ---
     name: Any Type Rule tracking my test index
