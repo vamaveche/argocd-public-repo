@@ -15,7 +15,7 @@ spec:
   source:
     chart: elastalert2
     repoURL: chartmuseum-v1.chartmuseum
-    targetRevision: 0.1.0
+    targetRevision: 2.32.0
     helm:
       releaseName: elastalert2
       values: |
