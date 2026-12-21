@@ -1,0 +1,4 @@
+spec:
+  destination:
+    server: https://10.168.9.138:6443
+  project: loony-argocd
