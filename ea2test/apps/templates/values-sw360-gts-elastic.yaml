@@ -483,43 +483,4 @@ metrics:
     ## additionalLabels:
     ##   release: prometheus-operator
     additionalLabels: {}
-
-    ## @param metrics.prometheusRule.rules Prometheus Rules for ElastAlert 2.
-    ## These are just examples rules, please adapt them to your needs.
-    ##    rules: |-
-    ##        groups:
-    ##          - name: elastalert
-    ##            rules:
-    ##              - alert: elastalert Pod down
-    ##                annotations:
-    ##                  description: Prometheus is unable to scrape metrics service. Check pod logs for details
-    ##                  summary: elastalert POD is down
-    ##                expr: up{service="{{ template "common.names.servicename" . }}",container="elastalert"} == 0
-    ##                for: 5m
-    ##                labels:
-    ##                  severity: critical
-    ##                  production: 'True'
-    ##              - alert: elastalert file descriptors use
-    ##                annotations:
-    ##                  description: Elastalert pod nearly exhausting file descriptors
-    ##                  summary: too many file descriptors used
-    ##                expr: |-
-    ##                    process_open_fds{service="{{ template "common.names.servicename" . }}",container="elastalert"}
-    ##                    /
-    ##                    process_max_fds{service="{{ template "common.names.servicename" . }}",container="elastalert"}
-    ##                    > 0.9
-    ##                for: 3m
-    ##                labels:
-    ##                  severity: critical
-    ##                  production: 'True'
-    ##              - alert: elastalert scrapes failing
-    ##                annotations:
-    ##                  description: Elastalert is not scraping for a rule {{ "{{" }} $labels.rule_name  {{ "}}" }}
-    ##                  summary: scrapes for rule stalled {{ "{{" }} $labels.rule_name {{ "}}" }}
-    ##                expr: |-
-    ##                    rate(elastalert_scrapes_total{service="{{ template "common.names.servicename" . }}",container="elastalert"}[1m]) == 0
-    ##                for: 5m
-    ##                labels:
-    ##                  severity: critical
-    ##                  production: 'True'
     rules: []
