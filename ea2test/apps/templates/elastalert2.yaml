@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   # name: {{ .Values.spec.project }}.elastalert2
-  name: loony-argocd.elastalert2
+  name: loony-argocd-elastalert2
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
@@ -12,7 +12,7 @@ spec:
   # project: {{ .Values.spec.project }}
   project: loony-argocd
   destination:
-    namespace: elastalert
+    namespace: argocd
     # server: {{ .Values.spec.destination.server }}
     server: https://10.168.9.138:6443
   source:
