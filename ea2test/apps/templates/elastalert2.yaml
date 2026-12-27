@@ -15,7 +15,7 @@ spec:
     namespace: argocd
     # server: {{ .Values.spec.destination.server }}
     server: https://10.168.9.138:6443
-  source:
+  sources:
     # Source 1: The Helm chart in ChartMuseum
     - chart: elastalert2
       repoURL: http://chartmuseum-v1.chartmuseum
