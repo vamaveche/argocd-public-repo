@@ -18,7 +18,8 @@ spec:
   sources:
     # Source 1: The Helm chart in ChartMuseum
     - chart: elastalert2
-      repoURL: http://chartmuseum-v1.chartmuseum
+      # repoURL: http://chartmuseum-v1.chartmuseum
+      repoURL: http://10.168.9.237:8088
       targetRevision: 2.32.0
       helm:
         releaseName: elastalert2
