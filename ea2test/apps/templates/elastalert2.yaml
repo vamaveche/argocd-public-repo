@@ -21,7 +21,7 @@ spec:
         releaseName: elastalert2
         valueFiles:
           # Reference values from the Git repo source using $ref
-          - $values/ea2test/apps/templates/values-sw360-gts-elastic.yaml
+          - $values/ea2test/apps/templates/values/values-sw360-gts-elastic.yaml
     # Source 2: Git repo containing values files
     - repoURL: https://github.com/vamaveche/argocd-public-repo.git
       targetRevision: main
