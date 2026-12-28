@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  # name: {{ .Values.spec.project }}.elastalert2
+  name: loony-argocd.elastalert2
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  # project: {{ .Values.spec.project }}
+  project: loony-argocd
+  destination:
+    namespace: argocd
+    # server: {{ .Values.spec.destination.server }}
+    server: https://10.168.9.138:6443
+  sources:
+    # Source 1: The Helm chart in ChartMuseum
+    - chart: elastalert2
+      # repoURL: http://chartmuseum-v1.chartmuseum
+      # our local ChartMuseum Helm repo
+      repoURL: http://10.168.9.237:8088
+      targetRevision: 2.32.0
+      helm:
+        releaseName: elastalert2
+        valueFiles:
+          # Reference values from the Git repo source using $ref
+          - $values/local-360-ro-prod/apps/templates/elastalert-values/values-sw360-gts-elastic.yaml
+    # Source 2: Git repo containing values files
+    - repoURL: https://github.com/vamaveche/argocd-public-repo.git
+      targetRevision: main
+      ref: values  # This ref name is used with $values prefix above
