@@ -1,6 +1,7 @@
 apiVersion: v2
 name: "applications"
+version: "0.0.1"
+#
 description: "applications"
 type: "application"
-version: "0.0.1"
 appVersion: "1.0"

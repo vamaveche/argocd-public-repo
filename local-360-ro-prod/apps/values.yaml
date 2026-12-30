@@ -1,4 +1,17 @@
-spec:
-  destination:
-    server: https://kubernetes.default.svc
+# spec:
+#   destination:
+#     server: https://kubernetes.default.svc
+#   project: loony-argocd
+
+applications:
+  local-360-ro-prod-apps:
+  repoURL: https://github.com/vamaveche/argocd-public-repo.git
+  path: local-360-ro-prod/apps/templates
+  namespace: argocd
   project: loony-argocd
+
+defaults:
+  targetRevision: main
+  server: https://kubernetes.default.svc
+  prune: false
+  selfHeal: false
